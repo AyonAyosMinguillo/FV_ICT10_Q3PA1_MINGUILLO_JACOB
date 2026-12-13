@@ -15,7 +15,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         .canteen-card {
-            max-width: 550px;
+            max-width: 500px;
             margin: 50px auto;
             border: none;
             border-radius: 15px;
@@ -32,8 +32,8 @@
             border: 3px solid rgb(17, 20, 193);
             background-color: #eef4ff;
             border-radius: 10px;
-            min-height: 120px;
-            padding: 20px;
+            min-height: 90px;
+            padding: 15px;
             font-size: 20px;
             font-weight: 500;
             color: #1a1a1a;
@@ -53,13 +53,26 @@
                 <small>Order & Discount Calculator</small>
             </div>
             <div class="card-body p-4">
-                <!-- Display area for PyScript output -->
-                <div id="output1">Loading Python...</div>
+                <!-- HTML Input Boxes (No pop-up prompts!) -->
+                <div class="mb-3">
+                    <label for="price" class="form-label fw-bold">Price of One Item</label>
+                    <input type="text" id="price" class="form-control" placeholder="e.g., 50.00">
+                </div>
+
+                <div class="mb-3">
+                    <label for="quantity" class="form-label fw-bold">Quantity</label>
+                    <input type="text" id="quantity" class="form-control" placeholder="e.g., 3">
+                </div>
+
+                <!-- Button triggers the Python function -->
+                <button py-click="calculate_total" class="btn btn-primary w-100 mb-4 fw-bold">Calculate Total</button>
+
+                <!-- Output box -->
+                <div id="output1">Enter values above and click Calculate.</div>
             </div>
         </div>
     </div>
 
-    <!-- Link to main.py -->
     <script type="py" src="main.py"></script>
 </body>
 </html>
